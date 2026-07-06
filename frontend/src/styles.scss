@@ -1,0 +1,17 @@
+@import 'assets/styles/global';
+
+// Angular Material theme
+@use '@angular/material' as mat;
+@include mat.core();
+
+$sc-primary: mat.define-palette(mat.$teal-palette, 600);
+$sc-accent: mat.define-palette(mat.$amber-palette, A200);
+$sc-warn: mat.define-palette(mat.$red-palette);
+
+$sc-theme: mat.define-light-theme((
+  color: (primary: $sc-primary, accent: $sc-accent, warn: $sc-warn),
+  typography: mat.define-typography-config($font-family: 'Inter, sans-serif'),
+  density: -1
+));
+
+@include mat.all-component-themes($sc-theme);
